@@ -136,6 +136,11 @@ The A320 thrust regression is calibrated within Mach 0.20–0.82, altitudes of 0
 
 Predictions beyond this domain constitute extrapolation and must be interpreted accordingly.
 
+The design dive limits are included for consistency with
+the C.4 worksheet and do not represent permissible normal
+operating speeds. The operational envelope is restricted
+by VMO and MMO.
+
 ## 8. Geometric and Fuel Capacity Data
 
 | Parameter | A320-214 | A330-343 |
