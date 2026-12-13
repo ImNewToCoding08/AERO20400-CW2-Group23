@@ -1,0 +1,2 @@
+Samples,Flight_Duration_min,Maximum_Altitude_m,Maximum_Mach,Maximum_ISA_TAS_ms,Maximum_Measured_TAS_ms,Initial_Mass_kg,Final_Mass_kg,Total_Fuel_Burn_kg,Estimated_Passengers,Air_Distance_km,Aggregate_SAR_mkg,Aggregate_Passenger_MPG_UK,Best_SAR_CL_Constant_TSFC
+1468,127.102733333333,9799.32,0.775647476369182,233.878095225107,240.276159752639,62400,58071.5408864204,4328.4591135796,96,1559.45816533288,360.280211597798,82.090693591616,0.392232270276368
