@@ -10,7 +10,7 @@ Number of engines,Neng,-,2,2,OpenAP,Aircraft configuration
 Fuel density,rho_fuel,kg/m^3,840,840,C3 Table 1,C3 Table 1
 Litres per imperial gallon,litres_per_gallon,L/gal,4.55,4.55,C3 Table 1,C3 Table 1
 Miles per kilometre,miles_per_km,mi/km,0.621,0.621,C3 Table 1,C3 Table 1
-Maximum operating CAS,VMO,kt,350,,OpenAP,Not selected
-Maximum operating Mach,MMO,-,0.82,,OpenAP,Not selected
-Never exceed CAS,VNECAS,kt,,365,Not selected,C4 Table 1
-Never exceed Mach,MNE,-,,0.93,Not selected,C4 Table 1
+Maximum lift coefficient takeoff,CLMaxTO,-,2.08,2.51,Configuration assumption,C4 Table 1
+Maximum lift coefficient landing,CLMaxLD,-,2.57,2.73,Configuration assumption,C4 Table 1
+Envelope CAS limit,VNECAS,kt,350,365,OpenAP VMO proxy,C4 Table 1
+Envelope Mach limit,MNE,-,0.82,0.93,OpenAP MMO proxy,C4 Table 1
