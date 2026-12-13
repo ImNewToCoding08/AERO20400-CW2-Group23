@@ -10,11 +10,12 @@ Number of engines,Neng,-,2,2,OpenAP,Aircraft configuration
 Fuel density,rho_fuel,kg/m^3,840,840,C3 Table 1,C3 Table 1
 Litres per imperial gallon,litres_per_gallon,L/gal,4.55,4.55,C3 Table 1,C3 Table 1
 Miles per kilometre,miles_per_km,mi/km,0.621,0.621,C3 Table 1,C3 Table 1
-Maximum lift coefficient takeoff,CLMaxTO,-,2.08,2.51,Configuration assumption,C4 Table 1
-Maximum lift coefficient landing,CLMaxLD,-,2.57,2.73,Configuration assumption,C4 Table 1
+Maximum lift coefficient takeoff,CLMaxTO,-,2.08,2.51,Lucht (2022) Table 8.8 configuration 1+F,C4 Table 1
+Maximum lift coefficient landing,CLMaxLD,-,2.57,2.73,Lucht (2022) Table 8.8 configuration Full,C4 Table 1
 Design dive CAS,VNECAS,kt,381,365,Airbus Safety First,C4 Table 1
 Design dive Mach,MNE,-,0.89,0.93,Airbus Safety First,C4 Table 1
 Maximum operating CAS,VMO,kt,350,330,Airbus Safety First,Airbus Safety First
 Maximum operating Mach,MMO,-,0.82,0.86,Airbus Safety First,Airbus Safety First
 Wingspan,b,m,35.8,60.3,OpenAP,OpenAP
 Published maximum fuel volume,Vfuelmax,L,27200,139090,Airbus,Airbus
+Adopted maximum operating altitude,Hmax,ft,39100,41450,EASA.A.064,EASA.A.004
