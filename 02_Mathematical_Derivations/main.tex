@@ -1,0 +1,1491 @@
+\documentclass[11pt,a4paper]{article}
+
+% ==========================================
+% PACKAGES
+% ==========================================
+
+% Page formatting
+\usepackage[margin=25mm]{geometry}
+\usepackage{setspace}
+\usepackage{parskip}
+\usepackage{fancyhdr}
+
+% Mathematics and engineering notation
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{siunitx}
+
+% Tables and figures
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Code listings
+\usepackage{xcolor}
+\usepackage{listings}
+
+% Hyperlinks
+\usepackage[hidelinks]{hyperref}
+
+% ==========================================
+% DOCUMENT FORMATTING
+% ==========================================
+
+\setstretch{1.15}
+\numberwithin{equation}{section}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small AERO20400 CW.2}
+\rhead{\small Group 23}
+\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+
+% MATLAB code formatting
+\lstset{
+    language=Matlab,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    numbers=left,
+    numberstyle=\tiny,
+    breaklines=true,
+    frame=single,
+    showstringspaces=false
+}
+
+% ==========================================
+% BEGIN DOCUMENT
+% ==========================================
+
+\begin{document}
+
+% ==========================================
+% TITLE PAGE
+% ==========================================
+
+\begin{titlepage}
+    \centering
+
+    {\Large The University of Manchester\par}
+
+    \vspace{0.5cm}
+
+    {\large AERO20400\par}
+    {\large Aircraft Performance and Design\par}
+
+    \vspace{2cm}
+
+    \rule{\textwidth}{0.8pt}
+
+    \vspace{0.5cm}
+
+    {\Huge\bfseries Supplementary Technical
+    Documentation\par}
+
+    \vspace{0.5cm}
+
+    {\Large Aircraft Performance Comparison
+    Report -- CW.2\par}
+
+    \vspace{0.5cm}
+
+    \rule{\textwidth}{0.8pt}
+
+    \vspace{1.5cm}
+
+    {\Large Airbus A320-214 (B-1685)\par}
+
+    \vspace{0.3cm}
+
+    {\Large Airbus A330-343 (B-1063)\par}
+
+    \vspace{1.5cm}
+
+    {\large\bfseries Group 23\par}
+
+    \vfill
+
+    {\large Academic Year 2026--2027\par}
+
+    \vspace{0.3cm}
+
+    {\large December 2026\par}
+
+\end{titlepage}
+
+% ==========================================
+% TABLE OF CONTENTS
+% ==========================================
+
+\pagenumbering{roman}
+
+\tableofcontents
+
+\newpage
+
+\pagenumbering{arabic}
+
+% ==========================================
+% DOCUMENT SECTIONS
+% ==========================================
+
+\section{A320-214 Thrust Lapse Coefficient Derivation}
+
+\subsection{OpenAP Engine Reference Data}
+
+The adopted CFM56-5B4/3 engine parameters are obtained
+from the OpenAP engine database (UID: 8CM055).
+
+\begin{table}[H]
+    \centering
+    \caption{Reference propulsion parameters.}
+    \label{tab:engine_reference}
+    \begin{tabular}{lcc}
+        \toprule
+        Parameter & Symbol & Value \\
+        \midrule
+        Static thrust per engine & $T_{A0}$ & \SI{120100}{\newton} \\
+        Number of engines & $N_{\mathrm{eng}}$ & 2 \\
+        Bypass ratio & BPR & 5.7 \\
+        Reference cruise Mach & $M_c$ & 0.78 \\
+        Reference cruise altitude & $H_c$ & \SI{11000}{\metre} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The reference cruise Mach number and altitude are
+obtained from the OpenAP A320 aircraft database.
+
+\textbf{Sources:}
+\begin{itemize}
+    \item \href{https://github.com/junzis/openap/blob/master/openap/data/engine/engines.csv}
+    {OpenAP engine database}.
+    \item \href{https://github.com/junzis/openap/blob/master/openap/data/aircraft/a320.yml}
+    {OpenAP A320 aircraft database}.
+\end{itemize}
+
+
+\subsection{Reference Cruise Thrust Estimation}
+
+The CFM56-5B4/3 engine entry does not contain a
+reference cruise thrust. The fallback relationship
+implemented in OpenAP is therefore adopted:
+
+\begin{equation}
+    F_c = 0.2T_{A0} + 890
+    \label{eq:cruise_thrust}
+\end{equation}
+
+Substituting the reference static thrust:
+
+\begin{align}
+    F_c &= 0.2(120100) + 890 \\
+        &= 24020 + 890 \\
+        &= \boxed{\SI{24910}{\newton}}.
+\end{align}
+
+The corresponding total static reference thrust is
+
+\begin{align}
+    T_{A0,\mathrm{total}}
+    &= N_{\mathrm{eng}}T_{A0} \\
+    &= 2(120100) \\
+    &= \boxed{\SI{240200}{\newton}}.
+\end{align}
+
+The calculated reference cruise thrust is an empirical
+estimate rather than a measured engine performance value.
+
+\textbf{Source:}
+\href{https://github.com/junzis/openap/blob/master/openap/thrust.py}
+{OpenAP thrust model source code}.
+
+
+\subsection{Altitude-Dependent Thrust Model}
+
+The OpenAP airborne thrust model is based on the
+empirical turbofan model of Battel and Young (2008).
+ISA conditions and zero rate of climb are adopted
+for the calibration.
+
+The calibrated airspeed and Mach ratios are defined as
+
+\begin{equation}
+    v=\frac{V_{\mathrm{CAS}}}{V_{\mathrm{CAS,ref}}},
+    \qquad r=\frac{M}{M_c}.
+\end{equation}
+
+The reference calibrated airspeed is evaluated at
+$M_c=0.78$ and $H_c=\SI{11000}{\metre}$.
+
+The auxiliary coefficients at zero rate of climb are
+
+\begin{align}
+    a &= v^{-0.1}, \\
+    n &= 0.8633, \\
+    m &= -0.12043v+0.47379, \\
+    d &= -0.4204r+1.0824.
+\end{align}
+
+Let $p$ denote the local atmospheric pressure,
+$p_c$ the reference cruise pressure and $p_{10}$
+the atmospheric pressure at 10000 ft.
+
+\subsubsection*{Segment 1: Below or at 10000 ft}
+
+\begin{equation}
+    f_1 =
+    m\frac{p-p_{10}}{p_c}
+    +a\left(\frac{p_{10}}{p_c}\right)^{-0.355v+n}.
+\end{equation}
+
+\subsubsection*{Segment 2: Between 10000 and 30000 ft}
+
+\begin{equation}
+    f_2 =
+    a\left(\frac{p}{p_c}\right)^{-0.355v+n}.
+\end{equation}
+
+\subsubsection*{Segment 3: Above 30000 ft}
+
+\begin{equation}
+    f_3 =
+    d\ln\left(\frac{p}{p_c}\right)+r^{-0.11}.
+\end{equation}
+
+The applicable dimensionless thrust correction
+factor is
+
+\begin{equation}
+    f_j =
+    \begin{cases}
+        f_1, & H\leq10000,\\
+        f_2, & 10000<H\leq30000,\\
+        f_3, & H>30000,
+    \end{cases}
+\end{equation}
+
+where $H$ is expressed in feet.
+
+The total aircraft thrust predicted by OpenAP is
+
+\begin{equation}
+    T_{\mathrm{OpenAP}}=N_{\mathrm{eng}}F_cf_j.
+\end{equation}
+
+\textbf{Sources:}
+\begin{itemize}
+    \item \href{https://github.com/junzis/openap/blob/master/openap/thrust.py}
+    {OpenAP thrust model implementation}.
+    \item \href{https://doi.org/10.2514/1.35589}
+    {Battel and Young (2008), Simplified Thrust and
+    Fuel Consumption Models for Modern Two-Shaft
+    Turbofan Engines}.
+\end{itemize}
+
+
+\subsection{Thrust Lapse Normalisation}
+
+The coursework C.4 available thrust formulation is
+
+\begin{equation}
+    T_A=N_{\mathrm{eng}}T_{A0}\tau.
+\end{equation}
+
+Equating this formulation to the OpenAP prediction,
+
+\begin{equation}
+    N_{\mathrm{eng}}T_{A0}\tau
+    =N_{\mathrm{eng}}F_cf_j.
+\end{equation}
+
+Cancelling $N_{\mathrm{eng}}$ and rearranging,
+
+\begin{equation}
+    \boxed{\tau=\frac{F_c}{T_{A0}}f_j}.
+\end{equation}
+
+Substituting the adopted engine parameters,
+
+\begin{align}
+    \tau &= \frac{24910}{120100}f_j \\
+         &\approx \boxed{0.20741049f_j}.
+\end{align}
+
+The total available thrust is consequently expressed as
+
+\begin{align}
+    T_A &= N_{\mathrm{eng}}T_{A0}\tau \\
+        &= \boxed{240200\tau}\ \mathrm{N}.
+\end{align}
+
+The normalised thrust lapse values constitute the
+dependent variable for the subsequent least-squares
+regression.
+
+The OpenAP zero-rate-of-climb airborne thrust model
+is adopted as an approximation of available thrust,
+rather than a certified maximum-continuous-thrust map.
+
+
+\subsection{Operating Point Generation and Filtering}
+
+The altitude and Mach sampling ranges are defined as
+
+\begin{align}
+    H &\in [0,41000]\ \mathrm{ft}, \\
+    M &\in [0.20,0.82].
+\end{align}
+
+An altitude increment of 500 ft is adopted, giving
+
+\begin{equation}
+    N_H=\frac{41000-0}{500}+1
+    =83.
+\end{equation}
+
+Similarly, 83 equally spaced Mach values are selected,
+giving a Mach increment of
+
+\begin{equation}
+    \Delta M=\frac{0.82-0.20}{83-1}
+    =0.00756098.
+\end{equation}
+
+The total number of initial operating points is
+
+\begin{equation}
+    N_{\mathrm{total}}=N_HN_M
+    =83(83)=\boxed{6889}.
+\end{equation}
+
+The sampling intervals are numerical modelling
+choices rather than measured flight conditions.
+
+\subsubsection*{Atmospheric Properties}
+
+The ISA temperature and pressure are evaluated at
+each altitude. The relative air density is calculated
+using
+
+\begin{equation}
+    \sigma=\frac{\rho}{\rho_0}
+    =\frac{p}{p_0}\frac{T_0}{T},
+\end{equation}
+
+where $p_0=\SI{101325}{\pascal}$ and
+$T_0=\SI{288.15}{\kelvin}$.
+
+\subsubsection*{Calibrated Airspeed Filtering}
+
+For subsonic compressible flow, the impact pressure
+is calculated as
+
+\begin{equation}
+    q_c=p\left[
+    \left(1+\frac{\gamma-1}{2}M^2\right)
+    ^{\frac{\gamma}{\gamma-1}}-1
+    \right].
+\end{equation}
+
+Taking $\gamma=1.4$, this becomes
+
+\begin{equation}
+    q_c=p\left[(1+0.2M^2)^{3.5}-1\right].
+\end{equation}
+
+The corresponding calibrated airspeed is
+
+\begin{equation}
+    V_{\mathrm{CAS}}=
+    \sqrt{
+        7RT_0
+        \left[
+        \left(1+\frac{q_c}{p_0}\right)^{2/7}-1
+        \right]
+    }.
+\end{equation}
+
+The A320 maximum operating CAS is
+
+\begin{align}
+    V_{\mathrm{MO}}
+    &=350(0.514444) \\
+    &=180.0554\ \mathrm{m\,s^{-1}}.
+\end{align}
+
+Operating points exceeding this limit are excluded.
+
+\begin{align}
+    N_{\mathrm{accepted}}
+    &=6889-1074\\
+    &=\boxed{5815}.
+\end{align}
+
+This filtering enforces the selected operating
+speed limits but does not independently establish
+stall or thrust feasibility at every operating point.
+
+\subsubsection*{Training and Validation Split}
+
+Complete altitude levels are withheld from the
+regression for validation.
+
+The validation altitudes are selected according to
+
+\begin{equation}
+    H\bmod 2000=1000,
+\end{equation}
+
+where $H$ is expressed in feet.
+
+All remaining accepted operating points constitute
+the training dataset.
+
+\begin{table}[H]
+    \centering
+    \caption{Operating-point distribution.}
+    \begin{tabular}{lr}
+        \toprule
+        Dataset & Operating points \\
+        \midrule
+        Initial grid & 6889 \\
+        Rejected points & 1074 \\
+        Accepted points & 5815 \\
+        Training points & 4335 \\
+        Validation points & 1480 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={Operating-point generation and filtering.}]
+[H,M] = ndgrid(0:500:41000, ...
+               linspace(0.20,0.82,83));
+
+H = H(:);
+M = M(:);
+
+[~,p,sigma] = isa_model(H,g,R,T0);
+
+vcas = cas_model(M,p,R,T0);
+
+valid = vcas <= 350*0.514444;
+
+H = H(valid);
+M = M(valid);
+sigma = sigma(valid);
+p = p(valid);
+
+train = mod(H,2000) ~= 1000;
+test = ~train;
+\end{lstlisting}
+
+
+\subsection{Least-Squares Regression}
+
+The thrust lapse formulation prescribed in
+coursework C.4 is
+
+\begin{equation}
+    \tau=(A_1\sigma+A_2)M^2
+    +(B_1\sigma+B_2)M
+    +(C_1\sigma+C_2).
+\end{equation}
+
+Expanding the expression,
+
+\begin{equation}
+    \tau=A_1\sigma M^2+A_2M^2
+    +B_1\sigma M+B_2M+C_1\sigma+C_2.
+\end{equation}
+
+Although the expression is quadratic in Mach,
+it is linear in the six unknown coefficients.
+
+The coefficient vector is defined as
+
+\begin{equation}
+    \boldsymbol{\beta}=
+    \begin{bmatrix}
+        A_1\\
+        A_2\\
+        B_1\\
+        B_2\\
+        C_1\\
+        C_2
+    \end{bmatrix}.
+\end{equation}
+
+For an individual operating point $i$, the
+corresponding design matrix row is
+
+\begin{equation}
+    X_i=
+    \begin{bmatrix}
+        \sigma_iM_i^2 &
+        M_i^2 &
+        \sigma_iM_i &
+        M_i &
+        \sigma_i &
+        1
+    \end{bmatrix}.
+\end{equation}
+
+Combining the 4335 training operating points gives
+
+\begin{equation}
+    X_{\mathrm{train}}=
+    \begin{bmatrix}
+        \sigma_1M_1^2 & M_1^2 &
+        \sigma_1M_1 & M_1 & \sigma_1 & 1\\
+        \sigma_2M_2^2 & M_2^2 &
+        \sigma_2M_2 & M_2 & \sigma_2 & 1\\
+        \vdots & \vdots & \vdots &
+        \vdots & \vdots & \vdots\\
+        \sigma_NM_N^2 & M_N^2 &
+        \sigma_NM_N & M_N & \sigma_N & 1
+    \end{bmatrix},
+\end{equation}
+
+where $N=4335$.
+
+The regression problem is expressed as
+
+\begin{equation}
+    X_{\mathrm{train}}\boldsymbol{\beta}
+    \approx\boldsymbol{\tau}_{\mathrm{train}}.
+\end{equation}
+
+The matrix dimensions are
+
+\begin{align}
+    X_{\mathrm{train}} &\in
+    \mathbb{R}^{4335\times6},\\
+    \boldsymbol{\beta} &\in
+    \mathbb{R}^{6\times1},\\
+    \boldsymbol{\tau}_{\mathrm{train}} &\in
+    \mathbb{R}^{4335\times1}.
+\end{align}
+
+The least-squares objective function is
+
+\begin{equation}
+    J(\boldsymbol{\beta})=
+    \left\|
+    X_{\mathrm{train}}\boldsymbol{\beta}
+    -\boldsymbol{\tau}_{\mathrm{train}}
+    \right\|_2^2.
+\end{equation}
+
+Differentiating with respect to the coefficient
+vector gives
+
+\begin{equation}
+    \frac{\partial J}{\partial\boldsymbol{\beta}}
+    =
+    2X_{\mathrm{train}}^T
+    \left(
+    X_{\mathrm{train}}\boldsymbol{\beta}
+    -\boldsymbol{\tau}_{\mathrm{train}}
+    \right).
+\end{equation}
+
+Setting the derivative equal to zero,
+
+\begin{equation}
+    X_{\mathrm{train}}^TX_{\mathrm{train}}
+    \boldsymbol{\beta}
+    =
+    X_{\mathrm{train}}^T
+    \boldsymbol{\tau}_{\mathrm{train}}.
+\end{equation}
+
+For a full-rank design matrix, the theoretical
+least-squares solution is
+
+\begin{equation}
+    \boxed{
+    \boldsymbol{\beta}
+    =
+    (X_{\mathrm{train}}^TX_{\mathrm{train}})^{-1}
+    X_{\mathrm{train}}^T
+    \boldsymbol{\tau}_{\mathrm{train}}
+    }.
+\end{equation}
+
+In MATLAB, the backslash operator is used instead
+of explicitly calculating the matrix inverse.
+
+\begin{lstlisting}[caption={Thrust lapse least-squares regression.}]
+X = [sigma.*M.^2, ...
+     M.^2, ...
+     sigma.*M, ...
+     M, ...
+     sigma, ...
+     ones(size(M))];
+
+assert(rank(X(train,:)) == 6);
+
+c = X(train,:) \ tau(train);
+
+fit = X*c;
+\end{lstlisting}
+
+The fitted coefficient vector is subsequently
+evaluated using the 1480 withheld validation points.
+
+
+\subsection{Calculated Coefficients}
+
+Solving the least-squares system produces the
+coefficient vector
+
+\begin{equation}
+    \boldsymbol{\beta}=
+    \begin{bmatrix}
+         1.33332809\\
+        -0.39532424\\
+        -1.77964623\\
+         0.45265079\\
+         0.84470844\\
+         0.01637981
+    \end{bmatrix}.
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Calculated A320-214 thrust lapse coefficients.}
+    \label{tab:thrust_coefficients}
+    \begin{tabular}{lc}
+        \toprule
+        Coefficient & Calculated value \\
+        \midrule
+        $A_1$ & 1.33332809 \\
+        $A_2$ & -0.39532424 \\
+        $B_1$ & -1.77964623 \\
+        $B_2$ & 0.45265079 \\
+        $C_1$ & 0.84470844 \\
+        $C_2$ & 0.01637981 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Substituting the calculated coefficients into the
+coursework thrust lapse formulation,
+
+\begin{equation}
+\boxed{
+\begin{aligned}
+    \tau={}&(1.33332809\sigma-0.39532424)M^2\\
+    &+(-1.77964623\sigma+0.45265079)M\\
+    &+(0.84470844\sigma+0.01637981).
+\end{aligned}
+}
+\label{eq:final_thrust_lapse}
+\end{equation}
+
+The corresponding total available thrust is
+
+\begin{equation}
+    \boxed{T_A=240200\tau\ \mathrm{N}}.
+\end{equation}
+
+The selected coefficients are implemented in
+the aircraft parameter structure as follows:
+
+\begin{lstlisting}[caption={Selected A320-214 thrust parameters.}]
+ac.Neng = 2;
+ac.TA0  = 120100;
+
+ac.A1 =  1.33332809;
+ac.A2 = -0.39532424;
+ac.B1 = -1.77964623;
+ac.B2 =  0.45265079;
+ac.C1 =  0.84470844;
+ac.C2 =  0.01637981;
+\end{lstlisting}
+
+
+\subsection{Regression Validation and Limitations}
+
+The fitted coefficients are evaluated using the
+1480 withheld operating points.
+
+The validation predictions are obtained from
+
+\begin{equation}
+    \hat{\boldsymbol{\tau}}_{\mathrm{test}}
+    =X_{\mathrm{test}}\boldsymbol{\beta},
+\end{equation}
+
+where
+
+\begin{equation*}
+    X_{\mathrm{test}}\in\mathbb{R}^{1480\times6}.
+\end{equation*}
+
+For each validation point, the residual is
+
+\begin{equation}
+    e_i=\hat{\tau}_i-\tau_i,
+\end{equation}
+
+where $\tau_i$ is the OpenAP-derived reference
+value and $\hat{\tau}_i$ is the fitted prediction.
+
+\subsubsection*{Coefficient of Determination}
+
+\begin{equation}
+    R^2=
+    1-
+    \frac{\displaystyle\sum_{i=1}^{N}e_i^2}
+    {\displaystyle\sum_{i=1}^{N}
+    (\tau_i-\overline{\tau})^2}.
+\end{equation}
+
+\subsubsection*{Root Mean Square Error}
+
+\begin{equation}
+    \mathrm{RMSE}=
+    \sqrt{\frac{1}{N}
+    \sum_{i=1}^{N}e_i^2}.
+\end{equation}
+
+\subsubsection*{Mean Absolute Percentage Error}
+
+\begin{equation}
+    \mathrm{MAPE}=
+    \frac{100}{N}
+    \sum_{i=1}^{N}
+    \left|\frac{e_i}{\tau_i}\right|.
+\end{equation}
+
+\subsubsection*{Maximum Absolute Percentage Error}
+
+\begin{equation}
+    E_{\max}=
+    100\max_i
+    \left|\frac{e_i}{\tau_i}\right|.
+\end{equation}
+
+For all validation metrics, $N=1480$.
+
+\begin{table}[H]
+    \centering
+    \caption{Thrust lapse regression validation results.}
+    \label{tab:regression_validation}
+    \begin{tabular}{lc}
+        \toprule
+        Validation metric & Result \\
+        \midrule
+        $R^2$ & 0.978342 \\
+        RMSE & 0.013109 \\
+        MAPE & 4.052\% \\
+        Maximum absolute percentage error & 19.242\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{lstlisting}[caption={Calculation of validation metrics.}]
+e = fit(test) - tau(test);
+y = tau(test);
+
+R2 = 1 - sum(e.^2)/sum((y-mean(y)).^2);
+RMSE = sqrt(mean(e.^2));
+MAPE = 100*mean(abs(e./y));
+MaxErr = 100*max(abs(e./y));
+\end{lstlisting}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]
+    {OpenAP_5B4_3_fallback_validation.png}
+    \caption{Comparison of fitted thrust lapse ratios
+    with OpenAP predictions at withheld validation
+    operating points. The dashed line represents
+    perfect agreement.}
+    \label{fig:thrust_validation}
+\end{figure}
+
+\subsubsection*{Maximum Error Analysis}
+
+The maximum absolute percentage error occurs at
+
+\begin{align*}
+    H &= 41000\ \mathrm{ft},\\
+    M &= 0.434390,\\
+    \sigma &= 0.234624.
+\end{align*}
+
+At this operating point,
+
+\begin{align}
+    \tau_{\mathrm{OpenAP}} &= 0.17967826,\\
+    \tau_{\mathrm{fit}} &= 0.21425108.
+\end{align}
+
+The corresponding percentage error is
+
+\begin{align}
+    E &=
+    \left|
+    \frac{0.21425108-0.17967826}
+    {0.17967826}
+    \right|\times100\\
+    &\approx\boxed{19.24\%}.
+\end{align}
+
+The maximum error occurs at a high-altitude,
+low-Mach operating point that may lie outside the
+physically feasible flight envelope.
+
+\subsubsection*{Limitations}
+
+\begin{itemize}
+    \item The reference cruise thrust is estimated
+    using the OpenAP fallback relationship.
+
+    \item The regression reproduces synthetic OpenAP
+    predictions rather than measured engine performance.
+
+    \item The zero-rate-of-climb airborne thrust model
+    is used as an available-thrust approximation.
+
+    \item Operating points are filtered by speed limits,
+    but not by aircraft stall or buffet constraints.
+
+    \item Predictions outside Mach 0.20--0.82,
+    altitudes of 0--41000 ft or CAS above 350 kt
+    constitute extrapolation.
+\end{itemize}
+
+The regression therefore provides a representative
+airborne thrust model rather than a certified
+engine performance map.
+
+
+
+% ==========================================
+% TSFC DERIVATION
+% ==========================================
+
+\section{Thrust-Specific Fuel Consumption}
+
+\subsection{Jenkinson Reference Data}
+
+The Jenkinson-derived A320-200 TSFC model presented
+in Lecture 3.2, page 23, is adopted as a representative
+approximation for the A320-214.
+
+The empirical TSFC relationship is
+
+\begin{equation}
+    c_t=c_{t2}\sqrt{\theta}M^{n_2},
+\end{equation}
+
+where
+
+\begin{equation}
+    \theta=\frac{T}{T_0}.
+\end{equation}
+
+The approximate reference points obtained from
+the lecture graph are presented in
+Table~\ref{tab:tsfc_reference}.
+
+\begin{table}[H]
+    \centering
+    \caption{Approximate TSFC reference points
+    from Lecture 3.2.}
+    \label{tab:tsfc_reference}
+    \begin{tabular}{lcc}
+        \toprule
+        Parameter & Take-off & Cruise \\
+        \midrule
+        Altitude (ft) & 0 & 35000 \\
+        Mach number & 0.20 & 0.80 \\
+        TSFC ($\mathrm{h^{-1}}$) & 0.335 & 0.596 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection*{Justification of Reference Mach Numbers}
+
+The reference Mach numbers of 0.20 and 0.80 are
+adopted from the Jenkinson-derived A320-200 TSFC
+model presented in Lecture 3.2, representing
+approximate take-off and cruise conditions.
+
+To assess the representativeness of these conditions,
+the OpenAP WRAP A320 kinematic database is consulted.
+
+The representative lift-off speed supplied by
+OpenAP is
+
+\begin{equation}
+    V_{\mathrm{TO}}=\SI{85.3}{\metre\per\second}.
+\end{equation}
+
+Under sea-level ISA conditions, the speed of sound is
+
+\begin{align}
+    a_0 &= \sqrt{\gamma RT_0}\\
+        &= \sqrt{1.4(287.05)(288.15)}\\
+        &= \SI{340.29}{\metre\per\second}.
+\end{align}
+
+Assuming negligible wind and treating the lift-off
+speed as representative of true airspeed, the
+corresponding Mach number is
+
+\begin{align}
+    M_{\mathrm{TO}} &= \frac{V_{\mathrm{TO}}}{a_0}\\
+        &= \frac{85.3}{340.29}\\
+        &\approx \boxed{0.251}.
+\end{align}
+
+The OpenAP WRAP database additionally provides
+a representative cruise Mach number of 0.78.
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison of TSFC calibration Mach
+    numbers with OpenAP representative flight conditions.}
+    \label{tab:mach_justification}
+    \begin{tabular}{lccc}
+        \toprule
+        Condition & Lecture & OpenAP & Difference \\
+        \midrule
+        Take-off & 0.20 & 0.251 & 0.051 \\
+        Cruise   & 0.80 & 0.78  & 0.020 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+The OpenAP lift-off speed range of 74.5--96 m/s
+corresponds to approximately Mach 0.219--0.282
+under sea-level ISA conditions. The adopted Mach
+0.20 is therefore a lower-speed approximation
+rather than a direct match to the OpenAP data.
+
+The OpenAP values support the general selection of
+low-Mach take-off and high-Mach cruise reference
+conditions. The cruise Mach number of 0.80 is
+particularly close to the OpenAP representative
+value of 0.78.
+
+However, Mach 0.20 is lower than the representative
+OpenAP lift-off Mach number and is retained for
+consistency with the original lecture calibration.
+
+The OpenAP lift-off speed does not establish the
+Mach number at which the published engine TSFC
+was measured.
+
+The original reference Mach numbers are therefore
+retained to preserve consistency with the adopted
+TSFC coefficients.
+
+During trajectory analysis, the instantaneous Mach
+number and relative temperature are used rather
+than these fixed reference conditions.
+
+\textbf{Source:}
+\href{https://github.com/junzis/openap/blob/master/openap/data/wrap/a320.txt}
+{OpenAP WRAP A320 kinematic database}.
+
+
+These values are approximate graph readings.
+The following derivation reconstructs the lecture
+fit rather than reproducing its original dataset.
+
+At sea-level ISA conditions,
+
+\begin{equation}
+    \theta_a=\frac{288.15}{288.15}=1.
+\end{equation}
+
+At FL350,
+
+\begin{align}
+    h_b &=35000(0.3048)\\
+        &=10668\ \mathrm{m}.
+\end{align}
+
+The corresponding ISA temperature is
+
+\begin{align}
+    T_b &=288.15-0.0065(10668)\\
+        &=218.808\ \mathrm{K}.
+\end{align}
+
+Therefore,
+
+\begin{equation}
+    \theta_b=\frac{218.808}{288.15}
+    =0.75935450.
+\end{equation}
+
+
+\subsection{Derivation of \texorpdfstring{$n_2$}{n2}}
+
+Applying the empirical relationship at the two
+reference operating conditions gives
+
+\begin{align}
+    c_{t,a}&=c_{t2}\sqrt{\theta_a}M_a^{n_2},\\
+    c_{t,b}&=c_{t2}\sqrt{\theta_b}M_b^{n_2}.
+\end{align}
+
+Dividing the second equation by the first eliminates
+the unknown constant $c_{t2}$:
+
+\begin{equation}
+    \frac{c_{t,b}}{c_{t,a}}
+    =
+    \sqrt{\frac{\theta_b}{\theta_a}}
+    \left(\frac{M_b}{M_a}\right)^{n_2}.
+\end{equation}
+
+Rearranging and taking natural logarithms,
+
+\begin{equation}
+    \boxed{
+    n_2=
+    \frac{
+    \ln\left(
+    \dfrac{c_{t,b}}{c_{t,a}}
+    \sqrt{\dfrac{\theta_a}{\theta_b}}
+    \right)}
+    {\ln(M_b/M_a)}
+    }.
+\end{equation}
+
+Substituting the reference values,
+
+\begin{align}
+    n_2 &\approx
+    \frac{
+    \ln\left(
+    \dfrac{0.596}{0.335}
+    \sqrt{\dfrac{1}{0.75935450}}
+    \right)}
+    {\ln(0.80/0.20)}\\
+    &\approx0.51486425.
+\end{align}
+
+The coefficient explicitly supplied in the lecture
+is therefore adopted:
+
+\begin{equation}
+    \boxed{n_2=0.515}.
+\end{equation}
+
+
+\subsection{Derivation of \texorpdfstring{$c_{t2}$}{ct2}}
+
+Rearranging the cruise TSFC relationship,
+
+\begin{equation}
+    c_{t2}=
+    \frac{c_{t,b}}
+    {\sqrt{\theta_b}M_b^{n_2}}.
+\end{equation}
+
+Using the rounded lecture exponent,
+
+\begin{align}
+    c_{t2}&\approx
+    \frac{0.596}
+    {\sqrt{0.75935450}(0.80)^{0.515}}\\
+    &\approx0.76724246\ \mathrm{h^{-1}}.
+\end{align}
+
+The small discrepancy arises from the approximate
+reference values read from the lecture graph.
+
+The explicitly published lecture constant is adopted:
+
+\begin{equation}
+    \boxed{c_{t2}=0.76725\ \mathrm{h^{-1}}}.
+\end{equation}
+
+\begin{table}[H]
+    \centering
+    \caption{Reconstructed and adopted TSFC coefficients.}
+    \begin{tabular}{lcc}
+        \toprule
+        Coefficient & Reconstructed & Adopted \\
+        \midrule
+        $n_2$ & 0.51486425 & 0.515 \\
+        $c_{t2}$ ($\mathrm{h^{-1}}$)
+        & 0.76724246 & 0.76725 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{Final TSFC Model and Assumptions}
+
+The adopted A320 TSFC model is
+
+\begin{equation}
+    \boxed{
+    c_t=0.76725\sqrt{\theta}M^{0.515}
+    }.
+\end{equation}
+
+At the reference cruise condition,
+
+\begin{align}
+    c_t&=0.76725\sqrt{0.75935450}(0.8)^{0.515}\\
+       &=0.59600586\ \mathrm{h^{-1}}.
+\end{align}
+
+Conversion to mass-based SI units gives
+
+\begin{equation}
+    c_{tp}=\frac{c_t}{3600g}.
+\end{equation}
+
+Consequently,
+
+\begin{equation}
+    \boxed{
+    c_{tp}=
+    \frac{0.76725\sqrt{\theta}M^{0.515}}
+    {3600g}
+    }.
+\end{equation}
+
+At the reference cruise condition, using
+$g=9.8065\ \mathrm{m\,s^{-2}}$,
+
+\begin{equation}
+    c_{tp}=1.68824\times10^{-5}
+    \ \mathrm{kg\,N^{-1}s^{-1}}.
+\end{equation}
+
+The total fuel mass flow is calculated from the
+total required propulsive thrust $T_R$:
+
+\begin{equation}
+    \boxed{
+    \dot{m}_f=
+    \frac{0.76725\sqrt{\theta}M^{0.515}T_R}
+    {3600g}
+    }.
+\end{equation}
+
+\begin{lstlisting}[caption={Adopted A320 TSFC coefficients.}]
+ac.ct2 = 0.76725;
+ac.n2  = 0.515;
+\end{lstlisting}
+
+\textbf{Assumptions and limitations:}
+
+\begin{itemize}
+    \item The A320-200 TSFC coefficients are adopted
+    as representative of the A320-214.
+
+    \item Complete airborne TSFC reference data for
+    the CFM56-5B4/3 are unavailable in OpenAP.
+
+    \item Mach 0.20 and Mach 0.80 are reference
+    calibration conditions, not fixed flight speeds.
+
+    \item ISA temperatures are used in reconstructing
+    the empirical coefficients.
+
+    \item The original fitting dataset is unavailable.
+    Reconstructing the coefficients from the lecture
+    graph does not constitute independent validation.
+\end{itemize}
+
+\textbf{Source:} AERO20400, Lecture 3.2,
+Engine Performance Notes, page 23,
+``TSFC Estimation of A320-200'', based on
+Jenkinson et al.
+
+
+
+% ==========================================
+% PASSENGER COUNT
+% ==========================================
+
+\section{Passenger Count Estimation}
+
+\subsection{Seating Capacity and Historical Load Factors}
+
+The passenger load factor is defined as
+
+\begin{equation}
+    LF=\frac{\mathrm{RPK}}{\mathrm{ASK}},
+\end{equation}
+
+where RPK represents revenue passenger kilometres
+and ASK represents available seat kilometres.
+
+As actual passenger manifests are unavailable,
+passenger occupancy is estimated using the
+November 2021 domestic passenger load factors.
+
+\begin{table}[H]
+    \centering
+    \caption{Adopted seating capacities and historical
+    domestic passenger load factors.}
+    \label{tab:passenger_inputs}
+    \begin{tabular}{lcc}
+        \toprule
+        Parameter & A320-214 & A330-343 \\
+        \midrule
+        Business class seats & 8 & 28 \\
+        Economy class seats & 150 & 258 \\
+        Total seating capacity & 158 & 286 \\
+        Domestic load factor & 60.50\% & 64.02\% \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The Air China Group domestic load factor is adopted
+as a proxy for Shenzhen Airlines, while the China
+Southern Group domestic load factor is adopted for
+the A330.
+
+Using monthly domestic statistics accounts for
+the operating period and route category, including
+the reduced passenger demand during the COVID-19
+pandemic.
+
+The estimated passenger count is calculated as
+
+\begin{equation}
+    N_{\mathrm{PAX,est}}=LF\,N_{\mathrm{seats}}.
+\end{equation}
+
+The calculated value is rounded upwards to the
+nearest integer:
+
+\begin{equation}
+    \boxed{
+    N_{\mathrm{PAX}}
+    =\left\lceil LF\,N_{\mathrm{seats}}\right\rceil
+    }.
+\end{equation}
+
+
+\subsection{A320-214 Passenger Count}
+
+For B-1685,
+
+\begin{align}
+    N_{\mathrm{seats}}&=8+150=158,\\
+    LF&=\frac{60.50}{100}=0.605.
+\end{align}
+
+Therefore,
+
+\begin{align}
+    N_{\mathrm{PAX,est}}
+    &=0.605(158)\\
+    &=95.59.
+\end{align}
+
+Applying the ceiling function,
+
+\begin{equation}
+    \boxed{
+    N_{\mathrm{PAX,A320}}
+    =\lceil95.59\rceil=96
+    }.
+\end{equation}
+
+\begin{lstlisting}[caption={A320 passenger count estimation.}]
+ac.Nseats = 158;
+ac.LF = 0.605;
+ac.NPAX = ceil(ac.LF * ac.Nseats);
+\end{lstlisting}
+
+
+\subsection{A330-343 Passenger Count}
+
+For B-1063,
+
+\begin{align}
+    N_{\mathrm{seats}}&=28+258=286,\\
+    LF&=\frac{64.02}{100}=0.6402.
+\end{align}
+
+Therefore,
+
+\begin{align}
+    N_{\mathrm{PAX,est}}
+    &=0.6402(286)\\
+    &=183.0972.
+\end{align}
+
+Applying the ceiling function,
+
+\begin{equation}
+    \boxed{
+    N_{\mathrm{PAX,A330}}
+    =\lceil183.0972\rceil=184
+    }.
+\end{equation}
+
+\begin{lstlisting}[caption={A330 passenger count estimation.}]
+ac.Nseats = 286;
+ac.LF = 0.6402;
+ac.NPAX = ceil(ac.LF * ac.Nseats);
+\end{lstlisting}
+
+
+\subsection{Estimation Limitations}
+
+The relative increase introduced by upward rounding
+is calculated using
+
+\begin{equation}
+    \epsilon_{\mathrm{round}}=
+    \frac{N_{\mathrm{PAX}}-N_{\mathrm{PAX,est}}}
+    {N_{\mathrm{PAX,est}}}\times100.
+\end{equation}
+
+For the A320,
+
+\begin{align}
+    \epsilon_{\mathrm{round,A320}}
+    &=\frac{96-95.59}{95.59}\times100\\
+    &\approx0.429\%.
+\end{align}
+
+For the A330,
+
+\begin{align}
+    \epsilon_{\mathrm{round,A330}}
+    &=\frac{184-183.0972}{183.0972}\times100\\
+    &\approx0.493\%.
+\end{align}
+
+The resulting upward bias in passenger fuel
+efficiency is therefore less than 0.5\% for both
+aircraft, for a fixed fuel consumption.
+
+The principal uncertainty remains the application
+of distance-weighted, group-level monthly load
+factors to individual flights. The adopted seating
+capacities are obtained from aircraft records,
+but their exact historical cabin configurations
+have not been independently verified.
+
+The calculated passenger counts are consequently
+representative estimates rather than confirmed
+flight-specific occupancy figures.
+
+\textbf{Sources:}
+
+\begin{itemize}
+    \item \href{https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1215/2021121501311.pdf}
+    {Air China Group, November 2021 operating data}.
+
+    \item \href{https://www.sec.gov/Archives/edgar/data/1041668/000119312521358382/d258708dex991.htm}
+    {China Southern Group, November 2021 operating data}.
+
+    \item \href{https://www.yaft.live/regnr/B-1685}
+    {B-1685 aircraft seating configuration}.
+
+    \item \href{https://www.yaft.live/regnr/B-1063}
+    {B-1063 aircraft seating configuration}.
+\end{itemize}
+
+
+% ==========================================
+% REFERENCES
+% ==========================================
+
+\section{References}
+
+\begin{enumerate}
+
+    \item Battel, M. and Young, T.M. (2008).
+    \textit{Simplified Thrust and Fuel Consumption
+    Models for Modern Two-Shaft Turbofan Engines}.
+    Journal of Aircraft, 45(4), pp. 1450--1456.
+    \href{https://doi.org/10.2514/1.35589}
+    {DOI: 10.2514/1.35589}.
+
+    \item Sun, J., Hoekstra, J.M. and Ellerbroek, J.
+    (2020).
+    \textit{OpenAP: An Open-Source Aircraft
+    Performance Model for Air Transportation
+    Studies and Simulations}.
+    Aerospace, 7(8), 104.
+    \href{https://doi.org/10.3390/aerospace7080104}
+    {DOI: 10.3390/aerospace7080104}.
+
+    \item Sun, J., Ellerbroek, J. and Hoekstra, J.M.
+    (2019).
+    \textit{WRAP: An Open-Source Kinematic
+    Aircraft Performance Model}.
+    Transportation Research Part C.
+    \href{https://doi.org/10.1016/j.trc.2018.11.009}
+    {DOI: 10.1016/j.trc.2018.11.009}.
+
+    \item OpenAP.
+    \href{https://github.com/junzis/openap/blob/master/openap/thrust.py}
+    {Thrust model implementation}.
+
+    \item OpenAP.
+    \href{https://github.com/junzis/openap/blob/master/openap/data/engine/engines.csv}
+    {Engine performance database}.
+
+    \item OpenAP.
+    \href{https://github.com/junzis/openap/blob/master/openap/data/aircraft/a320.yml}
+    {A320 aircraft parameter database}.
+
+    \item OpenAP.
+    \href{https://github.com/junzis/openap/blob/master/openap/data/wrap/a320.txt}
+    {A320 WRAP kinematic database}.
+
+    \item Jenkinson, L.R., Simpkin, P. and Rhodes, D.
+    (1999).
+    \textit{Civil Jet Aircraft Design}.
+    \href{https://www.educate.elsevier.com/book/details/9780340741528}
+    {Publisher reference}.
+
+    \item University of Manchester (2026).
+    AERO20400, Lecture 3.2:
+    \textit{Engine Performance Notes},
+    p. 23, TSFC Estimation of A320-200.
+
+    \item University of Manchester (2026).
+    AERO20400, Coursework C.4:
+    \textit{Flight Envelope}, 2026--2027.
+
+    \item Air China Limited (2021).
+    \textit{Announcement on Key Operating Data
+    of November 2021}.
+    \href{https://www1.hkexnews.hk/listedco/listconews/sehk/2021/1215/2021121501311.pdf}
+    {Official operating statistics}.
+
+    \item China Southern Airlines Company Limited
+    (2021).
+    \textit{Operating Data for November 2021}.
+    \href{https://www.sec.gov/Archives/edgar/data/1041668/000119312521358382/d258708dex991.htm}
+    {Official operating statistics}.
+
+    \item YAFT aircraft database.
+    \href{https://www.yaft.live/regnr/B-1685}
+    {B-1685 aircraft record}.
+
+    \item YAFT aircraft database.
+    \href{https://www.yaft.live/regnr/B-1063}
+    {B-1063 aircraft record}.
+
+\end{enumerate}
+
+\end{document}
