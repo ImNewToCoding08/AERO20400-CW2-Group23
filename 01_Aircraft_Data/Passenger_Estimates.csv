@@ -8,5 +8,5 @@ Total seating capacity,Nseats,seats,158,286
 Domestic load factor November 2021,LF,%,60.50,64.02
 Load factor source,-,-,Air China Group,China Southern Group
 Estimated passenger count unrounded,-,passengers,95.59,183.0972
-Selected passenger count,NPAX,passengers,100,190
-Rounding method,-,-,Upward to nearest ten,Upward to nearest ten
+Selected passenger count,NPAX,passengers,96,184
+Rounding method,-,-,Ceiling to nearest integer,Ceiling to nearest integer
