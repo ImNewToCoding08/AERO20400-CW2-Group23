@@ -12,5 +12,7 @@ Litres per imperial gallon,litres_per_gallon,L/gal,4.55,4.55,C3 Table 1,C3 Table
 Miles per kilometre,miles_per_km,mi/km,0.621,0.621,C3 Table 1,C3 Table 1
 Maximum lift coefficient takeoff,CLMaxTO,-,2.08,2.51,Configuration assumption,C4 Table 1
 Maximum lift coefficient landing,CLMaxLD,-,2.57,2.73,Configuration assumption,C4 Table 1
-Envelope CAS limit,VNECAS,kt,350,365,OpenAP VMO proxy,C4 Table 1
-Envelope Mach limit,MNE,-,0.82,0.93,OpenAP MMO proxy,C4 Table 1
+Design dive CAS,VNECAS,kt,381,365,Airbus Safety First,C4 Table 1
+Design dive Mach,MNE,-,0.89,0.93,Airbus Safety First,C4 Table 1
+Maximum operating CAS,VMO,kt,350,330,Airbus Safety First,Airbus Safety First
+Maximum operating Mach,MMO,-,0.82,0.86,Airbus Safety First,Airbus Safety First
