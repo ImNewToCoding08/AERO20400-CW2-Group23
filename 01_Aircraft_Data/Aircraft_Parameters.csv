@@ -16,3 +16,5 @@ Design dive CAS,VNECAS,kt,381,365,Airbus Safety First,C4 Table 1
 Design dive Mach,MNE,-,0.89,0.93,Airbus Safety First,C4 Table 1
 Maximum operating CAS,VMO,kt,350,330,Airbus Safety First,Airbus Safety First
 Maximum operating Mach,MMO,-,0.82,0.86,Airbus Safety First,Airbus Safety First
+Wingspan,b,m,35.8,60.3,OpenAP,OpenAP
+Published maximum fuel volume,Vfuelmax,L,27200,139090,Airbus,Airbus
