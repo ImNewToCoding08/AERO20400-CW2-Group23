@@ -1,0 +1,23 @@
+parameter,value,unit,source,qualification
+static_thrust_5B4,117900,N,OpenAP engines.csv 2CM014,reference
+static_thrust_5B4_3,120100,N,OpenAP engines.csv 8CM055,reference
+BPR_5B4,5.9,dimensionless,OpenAP engines.csv 2CM014,reference
+BPR_5B4_3,5.7,dimensionless,OpenAP engines.csv 8CM055,reference
+cruise_thrust_5B4,22241,N,OpenAP engines.csv 2CM014,Model 2 comparison only; NOT selected
+cruise_SFC_5B4,0.0154,kg/kN/s,OpenAP engines.csv 2CM014,historical reference only; NOT used in selected TSFC
+cruise_Mach_5B4,0.80,dimensionless,OpenAP engines.csv 2CM014,related engine only
+cruise_alt_5B4,35000,ft,OpenAP engines.csv 2CM014,TSFC reference altitude
+cruise_thrust_5B4_3,,N,OpenAP engines.csv 8CM055,missing
+cruise_SFC_5B4_3,,kg/kN/s,OpenAP engines.csv 8CM055,missing
+cruise_Mach_aircraft,0.78,dimensionless,OpenAP a320.yml,fallback
+cruise_height_aircraft,11000,m,OpenAP a320.yml,airborne model reference height
+wing_area,124,m2,OpenAP a320.yml,generic aircraft model
+CD0,0.018,dimensionless,OpenAP a320.yml,generic aircraft model
+K,0.039,dimensionless,OpenAP a320.yml,generic aircraft model
+MTOW,78000,kg,OpenAP a320.yml,generic aircraft model
+engine_count,2,dimensionless,OpenAP a320.yml,aircraft model
+MMO,0.82,dimensionless,OpenAP a320.yml,sampling limit
+VMO,350,kt,OpenAP a320.yml,sampling limit
+n2_lecture,0.515,dimensionless,Engine Performance NOTES p23,selected A320-200 family fit from Jenkinson
+ct2_lecture,0.76725,1/h,Engine Performance NOTES p23,selected A320-200 family fit from Jenkinson
+cruise_thrust_5B4_3_fallback,24910,N,OpenAP thrust.py: 0.2*TA0+890,selected Model 1; empirical estimate per engine

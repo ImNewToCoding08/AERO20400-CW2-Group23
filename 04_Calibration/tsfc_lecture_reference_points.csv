@@ -1,0 +1,3 @@
+condition,alt_ft,Mach,theta,approx_graph_ct_per_hr,selected_model_ct_per_hr
+takeoff,0,0.2,1,0.335,0.3349402536467924
+cruise,35000,0.8,0.7593545028630921,0.596,0.5960058557536172
