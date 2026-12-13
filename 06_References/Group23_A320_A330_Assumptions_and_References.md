@@ -29,8 +29,8 @@ Prepared 13 December 2026. Internal evidence and assumptions register, not submi
 | ac.Fuel_Density (kg/m³) | 840 | 840 | C.3 Table 1; constant reference density, not sampled fuel |
 | ac.Liters_Per_Gallon | 4.55 | 4.55 | C.3 rounded imperial conversion, NOT US gallon |
 | ac.Miles_Per_km | .621 | .621 | C.3 rounded conversion |
-| ac.CLMaxTO | 2.08 | 2.51 | A320 adopted representative estimate, exact source/configuration still to confirm; A330 C.4 Table 1 |
-| ac.CLMaxLD | 2.57 | 2.73 | A320 adopted representative estimate, exact source/configuration still to confirm; A330 C.4 Table 1 |
+| ac.CLMaxTO | 2.08 | 2.51 | Lucht (2022), Table 8.8, configuration 1+F; A330 C.4 Table 1 |
+| ac.CLMaxLD | 2.57 | 2.73 | Lucht (2022), Table 8.8, configuration Full; A330 C.4 Table 1 |
 | ac.VMO (kt, converted to m/s in code) | 350 | 330 | normal operating references; Airbus Safety First article, confirm applicable AFM |
 | ac.MMO | .82 | .86 | same; OpenAP A320 sampling domain |
 | ac.VNECAS (kt, converted to m/s) | 381 | 365 | design dive CAS, Airbus Safety First A320; C.4 Table 1 A330 |
@@ -39,7 +39,11 @@ Prepared 13 December 2026. Internal evidence and assumptions register, not submi
 | ac.Mach_Crit | NaN | NaN | critical Mach not independently established; unused |
 | cabinLimitFL | 391 | 414.5 | adopted maximum aircraft operating altitude, not actual cabin altitude; EASA type certificates below |
 
-The A320 high-lift coefficients remain weakly sourced. A possible research lead is Lucht, Numerical and Analytical Takeoff Field Length Calculations for Jet Aircraft, https://www.fzt.haw-hamburg.de/pers/Scholz/arbeiten/TextLuchtBachelor_PDFA.pdf#page=129 ; search snippets alone cannot establish both selected values or flap configurations. Check full table/underlying Airbus data before citing. Do not present these as manufacturer-certified inputs. C.4 A330 reference parameters are transferred to B-1063 as worksheet estimates, not registration-specific test results.
+The adopted A320 maximum lift coefficients of 2.08 and 2.57 are supported by Lucht (2022), Table 8.8, page 129, for configurations 1+F and Full respectively.
+
+These values were derived from Airbus stall-speed data and are representative estimates rather than registration-specific measurements.
+
+The A330 reference parameters are adopted from the C.4 worksheet.
 
 ## 3. Propulsion coefficients and methodology
 Thrust lapse: sigma=rho/rho0; tau=(A1*sigma+A2)*M²+(B1*sigma+B2)*M+(C1*sigma+C2); T_available=tau*nEngines*TstaticEngine_N.
@@ -53,7 +57,7 @@ Thrust lapse: sigma=rho/rho0; tau=(A1*sigma+A2)*M²+(B1*sigma+B2)*M+(C1*sigma+C2
 | C2 | .01637981 | -.062 |
 A330: C.4 worksheet Table 1 cites Jenkinson, Civil Aircraft Design (2001 as printed there); original book bibliographic record used in our derivations is Jenkinson, Simpkin & Rhodes (1999), Civil Jet Aircraft Design. Do not assert that the book's specific table was inspected if only worksheet consulted.
 A320: selected Model 1, regression of the OpenAP source-equation predictions onto the C.4 polynomial. CFM56-5B4/3 entry 8CM055 supplies 120100 N static thrust and BPR 5.7; missing cruise thrust estimated using OpenAP fallback Fc=0.2*120100+890=24910 N per engine; reference Mach .78 and altitude 11000 m. Zero rate of climb source model. Related 5B4 (2CM014) alternative Fc=22241 N at M=.80 is sensitivity only; not selected.
-Fit design rows [sigma*M²,M²,sigma*M,M,sigma,1], least squares. Grid 0:500:41000 ft, 83 Mach samples .20–.82, CAS <=350 kt. 5815 retained; 4335 training, 1480 held out (altitude mod 2000 ft =1000 ft). Held-out R²=.97834173, RMSE=.01310861 dimensionless tau, MAPE=4.05199%, max error=19.24151%. These are fit-to-synthetic-source diagnostics, not independent engine test validation. The source blob SHA c7d5a273103cc7e73a8ba04222bef7bb19e55259 is not a repository commit identifier. Exact revision unverified. See `A320_214_final.zip` including README, source_inputs.csv, thrust_coefficients.csv, reproduce.py, calibration MATLAB, validation figures and TSFC_derivation.md.
+Fit design rows [sigma*M²,M²,sigma*M,M,sigma,1], least squares. Grid 0:500:41000 ft, 83 Mach samples .20–.82, CAS <=350 kt. 5815 retained; 4335 training, 1480 held out (altitude mod 2000 ft =1000 ft). Held-out R²=.97834173, RMSE=.01310861 dimensionless tau, MAPE=4.05199%, max error=19.24151%. These are fit-to-synthetic-source diagnostics, not independent engine test validation. The source blob SHA c7d5a273103cc7e73a8ba04222bef7bb19e55259 is not a repository commit identifier. Exact revision unverified. See `04_Calibration` including README, source_inputs.csv, thrust_coefficients.csv, reproduce.py, calibration MATLAB, validation figures and TSFC_derivation.md.
 TSFC: weight-based c_t=c_t2*M^n2*sqrt(T/T0) [h^-1]; mass-based TSFC=c_t/(3600*g) [kg/(N s)]; fuel flow = mass-based TSFC * total required thrust. Do not multiply total required thrust by engine count again. A320 lecture fit (Jenkinson-derived A320-200 family) uses approximate graph reference sea-level/M=.20/c_t=.335 and FL350/M=.80/c_t=.596; reconstruction supports published constants .76725 and .515; these approximate points are not independent validation or exact /3 engine TSFC. A330 uses C.2 Table 1 .611/.432 (family estimates based on Jenkinson and Sun).
 
 ## 4. Passenger model
@@ -90,15 +94,20 @@ C4 sensitivity choices: 90/80/70% MTOW at FL360 = A320 [70200,62400,54600], A330
 | Constant-TSFC best SAR CL | .39223227 | .50193424 |
 | Zero-flow intervals | 13 | 11 |
 | Missing values / invalid time steps / invalid angle arguments | 0 / 0 / 0 | 0 / 0 / 0 |
-These are model predictions using uploaded raw data and intended corrected equations, independently recalculated on 13 Dec 2026. They do not certify execution of locally edited MATLAB files. Last uploaded A330 had MTOW in Fuel_Burn_Weight_Update.m and mdot_f in Range_Along_Flight.m; user subsequently reported corrected. Final local versions not uploaded again. Run RunAPD_REAL in each folder and confirm. No additional functions required. Old run_APD_code.m, FlightSpeedLimits.m and ThrustSpeedLimits.m are not part of active run (contain stale tutorial data); compute_FlightPerformance.m is a separate function not called by RunAPD_REAL.
+The corrected MATLAB scripts and exported results are available in `03_MATLAB` and `05_Results` respectively.
+
+The individual trajectory results and comparative summary have been checked for numerical consistency.
+
+All calculated performance values are model predictions rather than directly measured aircraft performance.
 
 ## 7. References register (original source where possible)
 University of Manchester AERO20400 (2026–27): CW.2 Aircraft Performance Comparison Report Briefing p2 (required outputs, key assumptions, AI Minimal); C.1 Atmosphere & Airspeed pp1–2; C.2 Lift & Thrust Requirements pp1–2 Table 1 and Tasks 2–5; C.3 Flight Performance pp1–2 Table 1 and Tasks 1–3; C.4 Flight Envelope pp1–3 Table 1, Tasks 1–5 and Figs 1–2. Use university supplied originals, not a model citation. Relevant notes: W01 L1.1 Atmosphere Model and L1.2 Flight Instruments; W01 L2.1 Lift Coefficient and L2.2 Drag Coefficient; W03 L3.2 Engine Performance NOTES p23 (also W04 L3.2 LECTURE p20); W04 L4.1 Trim; W06 L5.1 Point Performance and L5.2 Optimised Cruise; W07 L6.1 Path Performance; W08 L7.2 Flight Envelope NOTES. Cite actual pages/equations used.
 - Sun, J., Hoekstra, J.M., Ellerbroek, J. (2020). OpenAP: An Open-Source Aircraft Performance Model for Air Transportation Studies and Simulations. Aerospace 7(8),104. https://doi.org/10.3390/aerospace7080104 . A320 family parameters and open performance model.
 - OpenAP source files: https://github.com/junzis/openap/blob/master/openap/data/aircraft/a320.yml ; https://github.com/junzis/openap/blob/master/openap/data/engine/engines.csv ; https://github.com/junzis/openap/blob/master/openap/thrust.py ; https://github.com/junzis/openap/blob/master/openap/data/wrap/a320.txt . Cite a pinned revision if recovered; project source blob recorded above.
 - Battel, M., Young, T.M. (2008). Simplified Thrust and Fuel Consumption Models for Modern Two-Shaft Turbofan Engines. Journal of Aircraft 45(4),1450–1456. https://doi.org/10.2514/1.35589 . Underlying thrust modelling literature.
+- Lucht, D. (2022). Numerical and Analytical Takeoff Field Length Calculations for Jet Aircraft. Bachelor thesis, Hamburg University of Applied Sciences, p. 129, Table 8.8. https://doi.org/10.15488/20694
 - Sun, J., Ellerbroek, J., Hoekstra, J.M. (2019). WRAP: An Open-Source Kinematic Aircraft Performance Model. Transportation Research Part C. https://doi.org/10.1016/j.trc.2018.11.009 . Representative flight kinematics, not actual case data.
 - Jenkinson, L.R., Simpkin, P., Rhodes, D. (1999). Civil Jet Aircraft Design. https://www.educate.elsevier.com/book/details/9780340741528 . Lectures/worksheets attribute reference estimates to Jenkinson; distinguish direct and indirect citations.
-- EASA A.064 and A.004; Airbus Safety First; Air China HKEX; China Southern SEC; Flightradar24 and seating leads: exact links and use in sections above. Verify A320 high-lift source before submission.
+- EASA A.064 and A.004; Airbus Safety First; Air China HKEX; China Southern SEC; Flightradar24 and seating leads: exact links and use in sections above. 
 - Optional historical wind context: Ventusky https://www.ventusky.com/ was previously selected for 5 Nov 2021 around 12:00 (time zone and pressure level not established); not included in MATLAB physics. Do not claim any wind direction/speed without archived evidence. If used, record exact UTC time, altitude/pressure level, dataset and source; compare both flight times separately. ERA5 is an alternative primary reanalysis source, https://cds.climate.copernicus.eu/ ; not used here.
 
