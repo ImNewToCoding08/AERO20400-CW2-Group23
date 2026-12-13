@@ -17,7 +17,9 @@ Fit tau = (A1*sigma+A2)*M^2+(B1*sigma+B2)*M+(C1*sigma+C2). Each X row is [sigma*
 ## Selected TSFC math
 Adopt the published lecture constants ct2=0.76725 1/h and n2=0.515 together. No OpenAP 5B4 cruise TSFC reference is used in the selected calculation. See TSFC_derivation.md for a reconstruction from the two approximate graph readings. Weight-based ct [1/h] = ct2*sqrt(theta)*Mach^n2. SI mass-based TSFC = ct/(3600*g) [kg/(N*s)]. Fuel flow = ct*total required thrust/(3600*g), not available thrust. Existing zero-flow descent treatment is a limitation. These are A320-family estimates, not verified /3-specific TSFC. At FL350 M0.8, predicted ct=0.59600586 1/h. No measured TSFC validation is claimed.
 
-Apply A320_selected_propulsion.m after defining the aircraft structure ac, or manually transfer its fields into the existing Aircraft.m. Check field naming in your flight-envelope code. Existing getFuelFlowRate.m implements the same TSFC equation and needs no equation change. No mass/passenger assumptions were modified. The supplied MATLAB calibration code calculates both thrust cases for comparison but sets ac using Model 1 only. MATLAB execution is not tested here.
+The selected propulsion coefficients have been manually transferred into Aircraft_Properties.m within the A320 MATLAB folder.
+
+The get_Fuel_Flow_Rate.m function uses the selected TSFC equation. Both thrust calibration cases are retained for comparison, but only Model 1 is used in the final aircraft performance calculations.
 
 ## Files
 - source_inputs.csv: sourced inputs and explicit missing values.
