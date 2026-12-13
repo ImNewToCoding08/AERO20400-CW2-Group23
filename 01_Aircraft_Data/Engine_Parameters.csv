@@ -1,0 +1,16 @@
+Parameter,Symbol,Unit,A320-214,A330-343,A320_Source,A330_Source
+Engine manufacturer,-,-,CFM International,Rolls-Royce,Aircraft records,Aircraft records
+Engine model,-,-,CFM56-5B4/3,Trent 772 family,Aircraft records,D-AIKO reference model
+Number of engines,Neng,-,2,2,OpenAP,C4
+Static thrust per engine,TA0,N,120100,320271.96,OpenAP,C4 Table 1
+Reference cruise thrust per engine,Fc,N,24910,,OpenAP fallback,Not required
+Reference cruise Mach,Mc,-,0.78,,OpenAP,Not required
+Reference cruise altitude,Hc,m,11000,,OpenAP,Not required
+Thrust lapse coefficient,A1,-,1.33332809,0.886,OpenAP regression,C4
+Thrust lapse coefficient,A2,-,-0.39532424,-0.071,OpenAP regression,C4
+Thrust lapse coefficient,B1,-,-1.77964623,-0.947,OpenAP regression,C4
+Thrust lapse coefficient,B2,-,0.45265079,0.134,OpenAP regression,C4
+Thrust lapse coefficient,C1,-,0.84470844,0.989,OpenAP regression,C4
+Thrust lapse coefficient,C2,-,0.01637981,-0.062,OpenAP regression,C4
+TSFC lapse constant,ct2,h^-1,0.76725,0.611,Lecture 3.2 Jenkinson,C2 Table 1
+TSFC Mach exponent,n2,-,0.515,0.432,Lecture 3.2 Jenkinson,C2 Table 1
