@@ -28,7 +28,7 @@ This repository contains our supporting calculations, MATLAB codes, results, der
 |---|---|
 | [01_Aircraft_Data](01_Aircraft_Data/) | Aircraft specifications, engine parameters and passenger estimates |
 | [02_Mathematical_Derivations](02_Mathematical_Derivations/) | Derivations of the equations used in our calculations |
-| [03_MATLAB](03_MATLAB/) | MATLAB codes for both aircraft |
+| [03_MATLAB](03_MATLAB/) | MATLAB codes for both aircraft and supporting algorithm flowcharts |
 | [04_Calibration](04_Calibration/) | A320 propulsion calibration and validation |
 | [05_Results](05_Results/) | Individual and comparative graphs and numerical results |
 | [06_References](06_References/) | References, parameter sources and assumptions |
