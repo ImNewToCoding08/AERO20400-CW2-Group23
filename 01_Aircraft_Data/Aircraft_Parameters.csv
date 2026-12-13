@@ -1,0 +1,16 @@
+Parameter,Symbol,Unit,A320-214,A330-343,A320_Source,A330_Source
+Aircraft registration,Registration,-,B-1685,B-1063,Assigned trajectory,Assigned trajectory
+Wing reference area,S,m^2,124,361.6,OpenAP,C2 Table 1
+Zero-lift drag coefficient,CD0,-,0.018,0.026,OpenAP,C2 Table 1
+Induced drag factor,K,-,0.039,0.0344,OpenAP,C2 Table 1
+Maximum take-off mass,MTOW,kg,78000,242000,OpenAP,C2 Table 1
+Initial mass fraction,-,-,0.8,0.8,Assumption,Assumption
+Initial aircraft mass,initial_mass,kg,62400,193600,Calculated,Calculated
+Number of engines,Neng,-,2,2,OpenAP,Aircraft configuration
+Fuel density,rho_fuel,kg/m^3,840,840,C3 Table 1,C3 Table 1
+Litres per imperial gallon,litres_per_gallon,L/gal,4.55,4.55,C3 Table 1,C3 Table 1
+Miles per kilometre,miles_per_km,mi/km,0.621,0.621,C3 Table 1,C3 Table 1
+Maximum operating CAS,VMO,kt,350,,OpenAP,Not selected
+Maximum operating Mach,MMO,-,0.82,,OpenAP,Not selected
+Never exceed CAS,VNECAS,kt,,365,Not selected,C4 Table 1
+Never exceed Mach,MNE,-,,0.93,Not selected,C4 Table 1
