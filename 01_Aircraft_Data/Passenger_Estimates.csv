@@ -1,0 +1,12 @@
+Parameter,Symbol,Unit,A320-214,A330-343
+Airline,-,-,Shenzhen Airlines,China Southern Airlines
+Flight date,-,-,2021-11-05,2021-11-05
+Route classification,-,-,Domestic,Domestic
+Business class seats,-,seats,8,28
+Economy class seats,-,seats,150,258
+Total seating capacity,Nseats,seats,158,286
+Domestic load factor November 2021,LF,%,60.50,64.02
+Load factor source,-,-,Air China Group,China Southern Group
+Estimated passenger count unrounded,-,passengers,95.59,183.0972
+Selected passenger count,NPAX,passengers,100,190
+Rounding method,-,-,Upward to nearest ten,Upward to nearest ten
