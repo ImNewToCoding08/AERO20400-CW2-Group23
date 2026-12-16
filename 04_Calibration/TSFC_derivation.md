@@ -24,4 +24,4 @@ At FL350/M0.8: ct = 0.5960058558 h^-1. At sea level/M0.2: ct = 0.3349402536 h^-1
 
 SI conversion (lecture c_tp): c_tp = ct/(3600*g) [kg/(N*s)]. With g=9.8065 m/s^2, cruise c_tp=1.688239251e-5 kg/(N*s). For illustrative total required thrust TR=40000 N, fuel flow=c_tp*TR=0.6752957004 kg/s. Do not multiply by engine count if TR already denotes total thrust.
 
-Limitations: family-level approximation, engine suffix not identified in lecture, no independent /3 TSFC measurement; graph readings are not independent validation. Existing thrust coefficients unchanged; Model 1 remains selected. Course AI Minimal: independently reproduce and verify permitted use before submission.
+Limitations: family-level approximation, engine suffix not identified in lecture, no independent /3 TSFC measurement; graph readings are not independent validation. Existing thrust coefficients unchanged; Model 1 remains selected. Reproduce the calculation independently before submission.

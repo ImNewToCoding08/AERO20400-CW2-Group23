@@ -32,4 +32,4 @@ The get_Fuel_Flow_Rate.m function uses the selected TSFC equation. Both thrust c
 - tsfc_predictions.csv: model predictions, not empirical samples.
 - Four PNG plots: two held-out parity plots, FL350 thrust comparison, selected lecture TSFC plot.
 
-The flight trajectory was not used to generate propulsion calibration targets; it has no engine thrust/fuel flow measurements. Exact engine installation on the flight remains unverified. Do not describe this as experimental validation. Verify permitted AI use in the coursework brief, and reproduce the work independently.
+The flight trajectory was not used to generate propulsion calibration targets; it has no engine thrust/fuel flow measurements. Exact engine installation on the flight remains unverified. Do not describe this as experimental validation. Reproduce the work independently.
