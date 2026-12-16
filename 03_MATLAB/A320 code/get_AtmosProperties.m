@@ -1,4 +1,3 @@
-
 % C1 : Task 1 - ISA Atmospheric Model
 % AERO20400 - CW.2 - Group 23
 
@@ -20,7 +19,6 @@ p_11 = 22632.559;
 % conditions for atmospheric calculations only.
 H = max(H,0);
 
-% Check upper altitude limit
 if H > 20000
     error('Altitude exceeds ISA model range.');
 
@@ -38,10 +36,8 @@ else
 
 end
 
-% Air density
 rho = p/(R*T);
 
-% Speed of sound
 a = sqrt(gamma*R*T);
 
 end

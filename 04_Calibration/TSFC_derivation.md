@@ -17,11 +17,11 @@ n2 = ln[(ct_b/ct_a)*sqrt(theta_a/theta_b)] / ln(M_b/M_a)
    = 0.5148642509, rounded to 0.515.
 
 ct2 = ct_b / (sqrt(theta_b) M_b^n2).
-Using the unrounded reconstructed exponent gives 0.7672192212 h^-1; using the rounded 0.515 gives 0.7672424618 h^-1. Both are close to the published 0.76725. The graph readings have limited precision, so adopt the explicitly published pair rather than refitting it.
+Using the unrounded reconstructed exponent gives 0.7672192212 h^-1; using the rounded 0.515 gives 0.7672424618 h^-1. Both are close to the published 0.76725. The model uses the published constants because the graph readings have limited precision.
 
 Selected equation: ct = 0.76725 sqrt(theta) M^0.515 [1/h].
 At FL350/M0.8: ct = 0.5960058558 h^-1. At sea level/M0.2: ct = 0.3349402536 h^-1.
 
-SI conversion (lecture c_tp): c_tp = ct/(3600*g) [kg/(N*s)]. With g=9.8065 m/s^2, cruise c_tp=1.688239251e-5 kg/(N*s). For illustrative total required thrust TR=40000 N, fuel flow=c_tp*TR=0.6752957004 kg/s. Do not multiply by engine count if TR already denotes total thrust.
+SI conversion (lecture c_tp): c_tp = ct/(3600*g) [kg/(N*s)]. With g=9.8065 m/s^2, cruise c_tp=1.688239251e-5 kg/(N*s). For illustrative total required thrust TR=40000 N, fuel flow=c_tp*TR=0.6752957004 kg/s. TR includes both engines.
 
-Limitations: family-level approximation, engine suffix not identified in lecture, no independent /3 TSFC measurement; graph readings are not independent validation. Existing thrust coefficients unchanged; Model 1 remains selected. Reproduce the calculation independently before submission.
+The lecture gives an A320-family approximation without specifying the engine suffix. The graph readings reconstruct that fit and provide no independent TSFC measurement for the CFM56-5B4/3.

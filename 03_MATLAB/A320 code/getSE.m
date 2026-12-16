@@ -1,5 +1,3 @@
-% NO CHANGES IN THIS WHOLE THING
-
 function SE = getSE(mdot_f)
 
 % Calculate flight time per kilogram of fuel (s/kg).

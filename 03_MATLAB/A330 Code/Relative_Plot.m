@@ -1,7 +1,4 @@
 % C1 : Task 3 + Task 4
-% ############### NO CHANGES IN THIS WHOLE THING
-
-% Column vectors to store atmospheric properties.
 
 n = length(Altitude);         
 T = zeros(n,1);               % ISA temperature (K)
@@ -10,8 +7,6 @@ rho = zeros(n,1);             % ISA air density (kg/m^3)
 a = zeros(n,1);               % ISA speed of sound (m/s)
 gamma = 1.4;
 R = 287.05287;
-
-% Arrays for pressure, Mach number and airspeed.
 
 Total_Pressure = zeros(n,1);
 Mach = zeros(n,1);
@@ -40,15 +35,13 @@ end
 
 [T_0,p_0,rho_0,a_0]=get_AtmosProperties(0);  % Obtain ISA sea-level reference properties at H = 0 m.
 
-% Calculating variable relative to sea-level ISA variable.
 Relative_ISA_Tempreture = T/T_0;
 Relative_ISA_Pressure = p/p_0;
 Relative_ISA_Density = rho/rho_0;
 Relative_ISA_SpeedOfSound = a/a_0;
 Relative_Measured_Tempreture = Static_Temperature/T_0;
 
-Time_min=flight_time/60;     % Convert elapsed flight time from seconds to minutes.
-
+Time_min=flight_time/60;
 
 figure
 hold on

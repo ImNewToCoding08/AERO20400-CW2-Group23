@@ -1,5 +1,3 @@
-% ##################### NO CHANGES IN THIS WHOLE THING
-
 Aircraft_Properties
 
 SAR = zeros(n-1 , 1);
@@ -17,15 +15,12 @@ Passenger_MPG = Aircraft_MPG * ac.Passengers;
 CL_best_SAR = sqrt(ac.C_D0 / (3*ac.K));% Calculating optimum CL for best SAR under the simplified jet model.
 Traj.C_L_trim = [C_L_trim_var; NaN];
 
-
-
 figure
 hold on
 plot(Time_min(1:end-1),SAR)
 plot(Time_min(1:end-1), Passenger_MPG)
 hold off
 
-%ylim([0,200])
 xlabel('Time (Min)')
 ylabel('Specific Air Range(m/kg) and Passenger MPG')
 legend('SAR','Passenger MPG','Location','north')

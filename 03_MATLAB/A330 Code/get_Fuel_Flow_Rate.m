@@ -1,5 +1,4 @@
 %C2 : Task 4
-% ############### NO CHANGES IN THIS WHOLE THING
 
 function mdot_f = get_Fuel_Flow_Rate(Altitude, Mach, Thrust_N, ac)
 
@@ -8,7 +7,6 @@ T_0= 288.15;
 
 T = get_AtmosProperties(Altitude);
 c_t = ac.c_t2*Mach^(ac.n_2)*sqrt(T/T_0);     % Calculate thrust-specific fuel consumption (TSFC).
-
 
 % Set fuel flow to zero when required thrust is zero or negative.
 if Thrust_N <=0

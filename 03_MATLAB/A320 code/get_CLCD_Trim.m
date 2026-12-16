@@ -1,5 +1,4 @@
 % C2 : Task 3
-% #################### NO CHANGES IN THIS WHOLE THING
 
 function [C_L_trim, C_D_trim, LD_trim] =...
     get_CLCD_Trim(W_mtow, Altitude,gamma_fp, Mach, ac)

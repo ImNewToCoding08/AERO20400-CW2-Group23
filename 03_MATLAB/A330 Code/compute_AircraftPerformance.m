@@ -117,8 +117,6 @@ hold off
 
 %% Task 5 - Potential cruise SAR against Mach
 
-% Use Mach values strictly between 0.1 and the aircraft Mach limit
-
 Mcruise = linspace(0.1,ac.Mmax,202)';
 Mcruise = Mcruise(2:end-1);
 
@@ -137,8 +135,6 @@ for j = 1:length(massCases)
     SARmass(:,j) = cruiseSAR(Mcruise,Hfixed,Weight,ac);
 
 end
-
-% Right plot: three flight levels at 195,000 kg
 
 FLcases = [0,100,360];
 fixedMass = ac.mean_mass;

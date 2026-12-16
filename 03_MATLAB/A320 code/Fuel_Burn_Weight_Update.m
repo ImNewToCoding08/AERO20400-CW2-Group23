@@ -1,6 +1,4 @@
 % C2 : Task 5
-% ################# NO CHANGES IN THIS WHOLE THING
-
 
 Aircraft_Properties
 g=9.8065;
@@ -58,4 +56,3 @@ ylabel('Required Thrust (kN)');
 grid on
 legend('Aircraft Weight During Flight', 'Required Thrust During Flight' )
 hold off
-

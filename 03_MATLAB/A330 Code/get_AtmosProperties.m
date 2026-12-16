@@ -1,5 +1,4 @@
 % C1 : Task 1
-% #################  NO CHANGES IN THIS WHOLE THING
 
 function[T,p,rho,a]= get_AtmosProperties(H)
 
@@ -16,13 +15,12 @@ T_11 = 216.65;      % Temperature at 11 km (K)
 p_0 = 101325;       % Sea-level pressure (Pa)
 p_11 = 22632.559;   % Pressure at 11 km (Pa)
 
-% Check whether altitude is outside the valid ISA model range.
 if H<0 || H>20000
     fprintf("Altitude must be between 0 meters and 20000 meters.")
 
 elseif H<=11000 % Troposphere (0–11 km): temperature decreases linearly with altitude.
     T = T_0 + L_0*H;
-    p = p_0*(T/T_0)^(-g/(R*L_0));        % Calculate pressure using the tropospheric pressure equation.
+    p = p_0*(T/T_0)^(-g/(R*L_0));
 else                                     
     T=T_11;                              % Lower stratosphere (11–20 km): temperature remains constant.
     p = p_11*exp(-g*(H-11000)/(R*T_11));

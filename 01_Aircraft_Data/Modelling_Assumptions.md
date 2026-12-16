@@ -164,10 +164,9 @@ The principal sources of uncertainty are:
 - Unknown flap configurations.
 - Simplification of engine operation during idle and descent.
 
-These limitations must be considered when interpreting the comparative performance results.
+## 10. Supporting documents
 
-## 10. Supporting Documentation
-
-Detailed mathematical derivations, source references, computational programs and validation results are maintained separately within this repository.
-
-All adopted parameters must remain consistent with the final MATLAB implementation.
+- [Mathematical derivations](../02_Mathematical_Derivations/)
+- [A320 propulsion calibration](../04_Calibration/)
+- [Performance results](../05_Results/)
+- [Parameter sources and references](../06_References/Group23_A320_A330_Assumptions_and_References.md)

@@ -1,7 +1,5 @@
-
 %% AERO20400 - Group 23
 % A320 and A330 trajectory data acquisition
-% Both aircraft loaded simultaneously
 
 clear;
 clc;

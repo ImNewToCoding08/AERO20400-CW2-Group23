@@ -1,8 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 
-% ==========================================
 % PACKAGES
-% ==========================================
 
 % Page formatting
 \usepackage[margin=25mm]{geometry}
@@ -31,9 +29,7 @@
 % Hyperlinks
 \usepackage[hidelinks]{hyperref}
 
-% ==========================================
 % DOCUMENT FORMATTING
-% ==========================================
 
 \setstretch{1.15}
 \numberwithin{equation}{section}
@@ -58,15 +54,7 @@
     showstringspaces=false
 }
 
-% ==========================================
-% BEGIN DOCUMENT
-% ==========================================
-
 \begin{document}
-
-% ==========================================
-% TITLE PAGE
-% ==========================================
 
 \begin{titlepage}
     \centering
@@ -118,10 +106,6 @@
 
 \end{titlepage}
 
-% ==========================================
-% TABLE OF CONTENTS
-% ==========================================
-
 \pagenumbering{roman}
 
 \tableofcontents
@@ -129,10 +113,6 @@
 \newpage
 
 \pagenumbering{arabic}
-
-% ==========================================
-% DOCUMENT SECTIONS
-% ==========================================
 
 \section{A320-214 Thrust Lapse Coefficient Derivation}
 
@@ -169,7 +149,6 @@ obtained from the OpenAP A320 aircraft database.
     {OpenAP A320 aircraft database}.
 \end{itemize}
 
-
 \subsection{Reference Cruise Thrust Estimation}
 
 The CFM56-5B4/3 engine entry does not contain a
@@ -204,7 +183,6 @@ estimate rather than a measured engine performance value.
 \textbf{Source:}
 \href{https://github.com/junzis/openap/blob/master/openap/thrust.py}
 {OpenAP thrust model source code}.
-
 
 \subsection{Altitude-Dependent Thrust Model}
 
@@ -288,7 +266,6 @@ The total aircraft thrust predicted by OpenAP is
     Turbofan Engines}.
 \end{itemize}
 
-
 \subsection{Thrust Lapse Normalisation}
 
 The coursework C.4 available thrust formulation is
@@ -331,7 +308,6 @@ regression.
 The OpenAP zero-rate-of-climb airborne thrust model
 is adopted as an approximation of available thrust,
 rather than a certified maximum-continuous-thrust map.
-
 
 \subsection{Operating Point Generation and Filtering}
 
@@ -484,7 +460,6 @@ p = p(valid);
 train = mod(H,2000) ~= 1000;
 test = ~train;
 \end{lstlisting}
-
 
 \subsection{Least-Squares Regression}
 
@@ -639,7 +614,6 @@ fit = X*c;
 The fitted coefficient vector is subsequently
 evaluated using the 1480 withheld validation points.
 
-
 \subsection{Calculated Coefficients}
 
 Solving the least-squares system produces the
@@ -709,7 +683,6 @@ ac.B2 =  0.45265079;
 ac.C1 =  0.84470844;
 ac.C2 =  0.01637981;
 \end{lstlisting}
-
 
 \subsection{Regression Validation and Limitations}
 
@@ -868,12 +841,6 @@ The regression therefore provides a representative
 airborne thrust model rather than a certified
 engine performance map.
 
-
-
-% ==========================================
-% TSFC DERIVATION
-% ==========================================
-
 \section{Thrust-Specific Fuel Consumption}
 
 \subsection{Jenkinson Reference Data}
@@ -998,7 +965,6 @@ than these fixed reference conditions.
 \href{https://github.com/junzis/openap/blob/master/openap/data/wrap/a320.txt}
 {OpenAP WRAP A320 kinematic database}.
 
-
 These values are approximate graph readings.
 The following derivation reconstructs the lecture
 fit rather than reproducing its original dataset.
@@ -1029,7 +995,6 @@ Therefore,
     \theta_b=\frac{218.808}{288.15}
     =0.75935450.
 \end{equation}
-
 
 \subsection{Derivation of \texorpdfstring{$n_2$}{n2}}
 
@@ -1085,7 +1050,6 @@ is therefore adopted:
     \boxed{n_2=0.515}.
 \end{equation}
 
-
 \subsection{Derivation of \texorpdfstring{$c_{t2}$}{ct2}}
 
 Rearranging the cruise TSFC relationship,
@@ -1127,7 +1091,6 @@ The explicitly published lecture constant is adopted:
         \bottomrule
     \end{tabular}
 \end{table}
-
 
 \subsection{Final TSFC Model and Assumptions}
 
@@ -1211,12 +1174,6 @@ Engine Performance Notes, page 23,
 ``TSFC Estimation of A320-200'', based on
 Jenkinson et al.
 
-
-
-% ==========================================
-% PASSENGER COUNT
-% ==========================================
-
 \section{Passenger Count Estimation}
 
 \subsection{Seating Capacity and Historical Load Factors}
@@ -1277,7 +1234,6 @@ nearest integer:
     }.
 \end{equation}
 
-
 \subsection{A320-214 Passenger Count}
 
 For B-1685,
@@ -1310,7 +1266,6 @@ ac.LF = 0.605;
 ac.NPAX = ceil(ac.LF * ac.Nseats);
 \end{lstlisting}
 
-
 \subsection{A330-343 Passenger Count}
 
 For B-1063,
@@ -1342,7 +1297,6 @@ ac.Nseats = 286;
 ac.LF = 0.6402;
 ac.NPAX = ceil(ac.LF * ac.Nseats);
 \end{lstlisting}
-
 
 \subsection{Estimation Limitations}
 
@@ -1401,11 +1355,6 @@ flight-specific occupancy figures.
     \item \href{https://www.yaft.live/regnr/B-1063}
     {B-1063 aircraft seating configuration}.
 \end{itemize}
-
-
-% ==========================================
-% REFERENCES
-% ==========================================
 
 \section{References}
 
